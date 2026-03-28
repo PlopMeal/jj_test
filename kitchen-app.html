@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kitchen Scene</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #87CEEB 0%, #E0F6FF 100%);
+            font-family: Arial, sans-serif;
+        }
+
+        .kitchen-container {
+            position: relative;
+            width: 800px;
+            height: 600px;
+            background: linear-gradient(to bottom, #FFF8DC 0%, #FFE4B5 100%);
+            border: 4px solid #8B4513;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+
+        /* Floor */
+        .floor {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 100px;
+            background: repeating-linear-gradient(
+                90deg,
+                #D2691E 0px,
+                #D2691E 40px,
+                #CD853F 40px,
+                #CD853F 80px
+            );
+            border-top: 3px solid #8B4513;
+        }
+
+        /* Back Wall */
+        .back-wall {
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 400px;
+            background: #FFFACD;
+        }
+
+        /* Window */
+        .window {
+            position: absolute;
+            top: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 150px;
+            height: 120px;
+            background: #87CEEB;
+            border: 4px solid #8B4513;
+            border-radius: 5px;
+        }
+
+        .window-pane {
+            position: absolute;
+            background: #8B4513;
+        }
+
+        .window-pane.vertical {
+            width: 4px;
+            height: 100%;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .window-pane.horizontal {
+            height: 4px;
+            width: 100%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        /* Counter */
+        .counter {
+            position: absolute;
+            bottom: 100px;
+            left: 50px;
+            width: 500px;
+            height: 80px;
+            background: linear-gradient(to bottom, #A0522D 0%, #8B4513 100%);
+            border-radius: 5px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .counter-top {
+            position: absolute;
+            top: -10px;
+            width: 510px;
+            height: 20px;
+            background: linear-gradient(to bottom, #D2691E 0%, #A0522D 100%);
+            border-radius: 5px;
+            left: -5px;
+        }
+
+        /* Stove */
+        .stove {
+            position: absolute;
+            bottom: 100px;
+            right: 80px;
+            width: 120px;
+            height: 100px;
+            background: linear-gradient(to bottom, #696969 0%, #404040 100%);
+            border-radius: 5px;
+            border: 3px solid #2F4F4F;
+        }
+
+        .burner {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #2F4F4F;
+            border-radius: 50%;
+            border: 3px solid #1a1a1a;
+        }
+
+        .burner:nth-child(1) { top: 10px; left: 10px; }
+        .burner:nth-child(2) { top: 10px; right: 10px; }
+        .burner:nth-child(3) { bottom: 10px; left: 10px; }
+        .burner:nth-child(4) { bottom: 10px; right: 10px; }
+
+        .flame {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: linear-gradient(to top, #FF4500, #FFA500, #FFFF00);
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            animation: flicker 0.3s infinite alternate;
+            opacity: 0.8;
+        }
+
+        @keyframes flicker {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        /* Cabinet */
+        .cabinet {
+            position: absolute;
+            top: 200px;
+            left: 50px;
+            width: 200px;
+            height: 150px;
+            background: linear-gradient(to bottom, #A0522D 0%, #8B4513 100%);
+            border-radius: 5px;
+            border: 3px solid #654321;
+        }
+
+        .cabinet-door {
+            position: absolute;
+            width: 45%;
+            height: 90%;
+            top: 5%;
+            background: linear-gradient(to bottom, #CD853F 0%, #A0522D 100%);
+            border: 2px solid #654321;
+        }
+
+        .cabinet-door.left { left: 5%; }
+        .cabinet-door.right { right: 5%; }
+
+        .knob {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            background: #FFD700;
+            border-radius: 50%;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .cabinet-door.left .knob { right: 10px; }
+        .cabinet-door.right .knob { left: 10px; }
+
+        /* Mom Character */
+        .mom {
+            position: absolute;
+            bottom: 100px;
+            left: 280px;
+            width: 80px;
+            height: 180px;
+        }
+
+        /* Head */
+        .head {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 60px;
+            background: #FFDBAC;
+            border-radius: 50%;
+            z-index: 10;
+        }
+
+        /* Hair */
+        .hair {
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 40px;
+            background: #8B4513;
+            border-radius: 50% 50% 0 0;
+        }
+
+        .hair-bun {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 30px;
+            background: #8B4513;
+            border-radius: 50%;
+        }
+
+        /* Eyes */
+        .eye {
+            position: absolute;
+            top: 25px;
+            width: 8px;
+            height: 8px;
+            background: #000;
+            border-radius: 50%;
+        }
+
+        .eye.left { left: 12px; }
+        .eye.right { right: 12px; }
+
+        /* Smile */
+        .mouth {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 10px;
+            border: 3px solid #000;
+            border-color: transparent transparent #000 transparent;
+            border-radius: 50%;
+        }
+
+        /* Body */
+        .body {
+            position: absolute;
+            top: 55px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 70px;
+            background: #DC143C;
+            border-radius: 15px 15px 0 0;
+        }
+
+        .apron {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 55px;
+            background: #FFF;
+            border-radius: 10px 10px 5px 5px;
+        }
+
+        .apron-pocket {
+            position: absolute;
+            bottom: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 30px;
+            height: 25px;
+            background: #FFE4E1;
+            border-radius: 5px;
+            border: 2px solid #FFB6C1;
+        }
+
+        /* Arms */
+        .arm {
+            position: absolute;
+            width: 15px;
+            height: 50px;
+            background: #FFDBAC;
+            border-radius: 10px;
+        }
+
+        .arm.left {
+            top: 60px;
+            left: 10px;
+            transform: rotate(20deg);
+        }
+
+        .arm.right {
+            top: 60px;
+            right: 10px;
+            transform: rotate(-20deg);
+        }
+
+        .hand {
+            position: absolute;
+            bottom: -10px;
+            width: 18px;
+            height: 18px;
+            background: #FFDBAC;
+            border-radius: 50%;
+        }
+
+        /* Legs */
+        .leg {
+            position: absolute;
+            width: 20px;
+            height: 60px;
+            background: #4169E1;
+            border-radius: 10px;
+        }
+
+        .leg.left {
+            top: 120px;
+            left: 20px;
+        }
+
+        .leg.right {
+            top: 120px;
+            right: 20px;
+        }
+
+        .shoe {
+            position: absolute;
+            bottom: 0;
+            width: 25px;
+            height: 15px;
+            background: #000;
+            border-radius: 5px 5px 0 0;
+        }
+
+        /* Cooking Utensil */
+        .spoon {
+            position: absolute;
+            top: 90px;
+            right: -20px;
+            width: 40px;
+            height: 8px;
+            background: #C0C0C0;
+            border-radius: 4px;
+            transform: rotate(-30deg);
+        }
+
+        .spoon-bowl {
+            position: absolute;
+            right: -15px;
+            top: -10px;
+            width: 25px;
+            height: 25px;
+            background: #C0C0C0;
+            border-radius: 50%;
+        }
+
+        /* Pot on stove */
+        .pot {
+            position: absolute;
+            bottom: 200px;
+            right: 100px;
+            width: 60px;
+            height: 50px;
+            background: linear-gradient(to bottom, #A9A9A9 0%, #696969 100%);
+            border-radius: 0 0 10px 10px;
+            border: 3px solid #404040;
+        }
+
+        .pot-handle {
+            position: absolute;
+            top: 15px;
+            right: -25px;
+            width: 30px;
+            height: 10px;
+            background: #404040;
+            border-radius: 5px;
+        }
+
+        .steam {
+            position: absolute;
+            width: 10px;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.6);
+            border-radius: 50%;
+            animation: rise 2s infinite;
+        }
+
+        .steam:nth-child(1) { left: 15px; bottom: 50px; animation-delay: 0s; }
+        .steam:nth-child(2) { left: 25px; bottom: 50px; animation-delay: 0.5s; }
+        .steam:nth-child(3) { left: 35px; bottom: 50px; animation-delay: 1s; }
+
+        @keyframes rise {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scaleX(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scaleX(1.5);
+            }
+        }
+
+        /* Title */
+        .title {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 24px;
+            color: #8B4513;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        /* Refrigerator */
+        .fridge {
+            position: absolute;
+            bottom: 100px;
+            right: 20px;
+            width: 50px;
+            height: 200px;
+            background: linear-gradient(to right, #F0F0F0 0%, #D3D3D3 100%);
+            border-radius: 5px;
+            border: 3px solid #A9A9A9;
+        }
+
+        .fridge-handle {
+            position: absolute;
+            top: 50%;
+            right: 5px;
+            width: 8px;
+            height: 40px;
+            background: #696969;
+            border-radius: 3px;
+        }
+
+        /* Plant */
+        .plant {
+            position: absolute;
+            bottom: 180px;
+            left: 20px;
+        }
+
+        .pot-plant {
+            width: 40px;
+            height: 35px;
+            background: #D2691E;
+            border-radius: 0 0 10px 10px;
+            border: 2px solid #8B4513;
+        }
+
+        .leaf {
+            position: absolute;
+            width: 20px;
+            height: 30px;
+            background: #228B22;
+            border-radius: 50% 50% 50% 50%;
+        }
+
+        .leaf:nth-child(1) { bottom: 30px; left: 5px; transform: rotate(-30deg); }
+        .leaf:nth-child(2) { bottom: 35px; left: 15px; transform: rotate(0deg); }
+        .leaf:nth-child(3) { bottom: 30px; left: 25px; transform: rotate(30deg); }
+        .leaf:nth-child(4) { bottom: 45px; left: 10px; transform: rotate(-15deg); }
+        .leaf:nth-child(5) { bottom: 45px; left: 20px; transform: rotate(15deg); }
+
+    </style>
+</head>
+<body>
+    <div class="kitchen-container">
+        <!-- Back Wall -->
+        <div class="back-wall"></div>
+
+        <!-- Title -->
+        <div class="title">🍳 Mom's Kitchen 🍳</div>
+
+        <!-- Window -->
+        <div class="window">
+            <div class="window-pane vertical"></div>
+            <div class="window-pane horizontal"></div>
+        </div>
+
+        <!-- Cabinet -->
+        <div class="cabinet">
+            <div class="cabinet-door left">
+                <div class="knob"></div>
+            </div>
+            <div class="cabinet-door right">
+                <div class="knob"></div>
+            </div>
+        </div>
+
+        <!-- Plant -->
+        <div class="plant">
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="leaf"></div>
+            <div class="pot-plant"></div>
+        </div>
+
+        <!-- Counter -->
+        <div class="counter">
+            <div class="counter-top"></div>
+        </div>
+
+        <!-- Stove -->
+        <div class="stove">
+            <div class="burner">
+                <div class="flame"></div>
+            </div>
+            <div class="burner"></div>
+            <div class="burner"></div>
+            <div class="burner"></div>
+        </div>
+
+        <!-- Pot with Steam -->
+        <div class="pot">
+            <div class="steam"></div>
+            <div class="steam"></div>
+            <div class="steam"></div>
+            <div class="pot-handle"></div>
+        </div>
+
+        <!-- Refrigerator -->
+        <div class="fridge">
+            <div class="fridge-handle"></div>
+        </div>
+
+        <!-- Mom Character -->
+        <div class="mom">
+            <div class="hair-bun"></div>
+            <div class="hair"></div>
+            <div class="head">
+                <div class="eye left"></div>
+                <div class="eye right"></div>
+                <div class="mouth"></div>
+            </div>
+            <div class="body">
+                <div class="apron">
+                    <div class="apron-pocket"></div>
+                </div>
+            </div>
+            <div class="arm left">
+                <div class="hand"></div>
+            </div>
+            <div class="arm right">
+                <div class="hand"></div>
+                <div class="spoon">
+                    <div class="spoon-bowl"></div>
+                </div>
+            </div>
+            <div class="leg left">
+                <div class="shoe"></div>
+            </div>
+            <div class="leg right">
+                <div class="shoe"></div>
+            </div>
+        </div>
+
+        <!-- Floor -->
+        <div class="floor"></div>
+    </div>
+</body>
+</html>
